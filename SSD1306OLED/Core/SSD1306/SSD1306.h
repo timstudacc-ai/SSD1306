@@ -68,6 +68,10 @@ extern "C" {
 #define SSD1306_PAGE_ADDR_MIN                (0x00U)   /* Minimum start page */
 #define SSD1306_PAGE_ADDR_MAX                (0x07U)   /* Maximum end page (7d) */
 
+/* Start line macro*/
+#define SSD1306_SET_DISPLAY_START_LINE_COMMAND(LINE) (0x40U | (LINE))
+
+
 
 /* Memory Addressing Mode Register (0x20) Bit Definitions */
 #define SSD1306_MEM_ADDR_MODE_POS            (0U)      /* Position of addressing mode bits */
@@ -244,6 +248,26 @@ SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, ui
 SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306);
 
 SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306);
+
+SSD1306_Status_t SSD1306_FlipHorizontalMode(SSD1306_Typedef *SSD1306, uint8_t mode);
+
+SSD1306_Status_t SSD1306_FlipverticalMode(SSD1306_Typedef *SSD1306, uint8_t mode);
+
+SSD1306_Status_t SSD1306_SetMultiplexRation(SSD1306_Typedef *SSD1306, uint8_t ratio);
+
+SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offset);
+
+
+SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t line);
+
+SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode);
+
+
+
+
+
+
+
 
 
 
