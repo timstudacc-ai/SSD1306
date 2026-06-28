@@ -16,8 +16,7 @@ SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c,
     SSD1306->i2c_address = i2c_address;
     SSD1306->write_command = SSD1306_write_command;
     SSD1306->write_data = SSD1306_write_data;
-    SSD1306_Clearscreen(SSD1306);
-    
+
 
     return SSD1306_OK;
 }
@@ -139,25 +138,50 @@ SSD1306_Status_t SSD1306_Write_pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_
     }
     SSD1306->current_x = x;
     SSD1306->current_y = y;
+    uint16_t index = x + ((y / 8) * WIDTH);
+    if(color){
 
-    uint8_t index = x + ((y / 8) * WIDTH);
     SSD1306->buffer[index] |= 1 << y % 8;
+    }
+    else{
+        SSD1306->buffer[index] &= ~(1 << y % 8);
+    }
     return SSD1306_OK;
 }
 
 SSD1306_Status_t SSD1306_Putc(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8_t y)
-{
-    if (SSD1306->Font == NULL)
+{   
+    if (SSD1306 == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
+    /* Calculate index in buffer */
+    if (x >= WIDTH || y >= HEIGHT)
     {
         return SSD1306_ERROR;
     }
-    /* Calculate index in buffer */
-    uint16_t buffer_index = x + ((y / 8) * WIDTH);
-    /* Calculate index in font array (each char is 'Font->width' bytes long) */
-    uint16_t font_index = (c - 32) * SSD1306->Font->width;
-    
-    /* We must pass pointers (memory addresses), not the values themselves casted to void* ! */
-    memcpy(&SSD1306->buffer[buffer_index], &SSD1306->Font->data[font_index], SSD1306->Font->width);
+    for (int i = 0; i < SSD1306->Font->height; i++)
+    {
+        uint16_t data = SSD1306->Font->data[(c - 32) * SSD1306->Font->height + i];
+        for (int j = 0; j < SSD1306->Font->width; j++)
+        {
+            if ((data << j) & 0x8000){
+                if(SSD1306_Write_pixel(SSD1306, x + j, y + i, 1) != SSD1306_OK){
+                    return SSD1306_ERROR;
+                }
+
+            }
+            else{
+                if(SSD1306_Write_pixel(SSD1306, x + j, y + i, 0) != SSD1306_OK){
+                    return SSD1306_ERROR;
+            }
+            }
+        }
+
+    }
+       
+        
+
     return SSD1306_OK;
 }
 
@@ -168,10 +192,10 @@ SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, ui
         /* Font is already a pointer, no need for &Font */
         SSD1306_Putc(SSD1306, *str, x, y);
         x += SSD1306->Font->width + 1;
-        if (x >= WIDTH)
+        if (x + SSD1306->Font->width >= WIDTH)
         {
             x = 0; /* Wrap to start of next line */
-            y += 8;
+            y += SSD1306->Font->height + 1;
         }
         str++;
     }
@@ -179,8 +203,7 @@ SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, ui
 }
 
 SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306)
-{   
-    /* Write the buffer to the display via I2C */
+{
     if (SSD1306->write_data(SSD1306, SSD1306->buffer, HEIGHT * WIDTH / 8) != SSD1306_OK)
     {
         return SSD1306_ERROR;
@@ -188,10 +211,12 @@ SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306)
     return SSD1306_OK;
 }
 
-SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306){
+SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306)
+{
     if(SSD1306 == NULL){
         return SSD1306_ERROR;
     }
     memset(SSD1306->buffer, 0, HEIGHT * WIDTH / 8);
     return SSD1306_OK;
 }
+

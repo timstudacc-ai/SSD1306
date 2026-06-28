@@ -34,7 +34,7 @@
 /* USER CODE BEGIN PTD */
 SSD1306_Typedef SSD1306;
 SSD1306_Status_t status = SSD1306_OK;
-FontDef Font_5x8;
+FontDef Font_7x10;
 
 
 
@@ -101,15 +101,16 @@ int main(void)
   MX_I2C2_Init();
   /* USER CODE BEGIN 2 */
   SSD1306_Init(&SSD1306, &hi2c2, SSD1306_I2C_ADDRESS);
-  SSD1306_Font5x8Init(&SSD1306, &Font_5x8);
+  SSD1306_Font11x18Init(&SSD1306, &Font_7x10);
   SSD1306_SetDisplayON(&SSD1306);
   SSD1306_ChargePump(&SSD1306);
   SetAdressingMode(&SSD1306,SSD1306_ADDR_MODE_HORIZ);
   SetColumnAddress(&SSD1306, 0, 127);
   SetPageAdress(&SSD1306, 0, 7);
   SSD1306_Clearscreen(&SSD1306);
-  SSD1306_Puts(&SSD1306, "Hello World!", 0,0);
+  SSD1306_Puts(&SSD1306, "Hello World! ", 0, 0);
   SSD1306_RefreshScreen(&SSD1306);
+
 
  
 
@@ -134,14 +135,7 @@ int main(void)
   {
     /* USER CODE END WHILE */
     /* USER CODE BEGIN 3 */;
-    for (int y=0; y<=64; y++){
-      SSD1306_Puts(&SSD1306, "Hello World!", 0,y);
-      SSD1306_RefreshScreen(&SSD1306);
-      HAL_Delay(100);
-    }
-    SSD1306_Clearscreen(&SSD1306);
-    SSD1306_RefreshScreen(&SSD1306);
-    HAL_Delay(100);
+   
 
     
   }

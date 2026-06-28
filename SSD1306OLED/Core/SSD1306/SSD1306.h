@@ -156,7 +156,8 @@ extern "C" {
 
 #define WIDTH 128U
 #define HEIGHT 64U
-
+#define BLACK 0U
+#define WHITE 1U
 
 
 
@@ -165,7 +166,8 @@ typedef enum {
     SSD1306_OK = 0,
     SSD1306_ERROR = 1,
     SSD1306_BUSY = 2,
-    SSD1306_TIMEOUT = 3
+    SSD1306_TIMEOUT = 3,
+    SSD1306_NULLPTR = 4,
 } SSD1306_Status_t;
 
 /* Forward declare structs to prevent circular dependencies */
