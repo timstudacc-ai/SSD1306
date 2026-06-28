@@ -180,7 +180,7 @@ typedef SSD1306_Status_t (*SSD1306_WriteData)(SSD1306_Typedef *SSD1306, uint8_t*
 typedef enum {
     SSD1306_None,
     SSD1306_Inversed,
-    SSD1306_Normal,
+    SSD1306_NotInverted,
     SSD1306_ISON,
     SSD1306_ISOFF,
     SSD1306_Horizontal_adressing,

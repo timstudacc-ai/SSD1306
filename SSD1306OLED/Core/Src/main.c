@@ -107,8 +107,9 @@ int main(void)
   SetAdressingMode(&SSD1306,SSD1306_ADDR_MODE_HORIZ);
   SetColumnAddress(&SSD1306, 0, 127);
   SetPageAdress(&SSD1306, 0, 7);
+  SetInverse(&SSD1306);
   SSD1306_Clearscreen(&SSD1306);
-  SSD1306_Puts(&SSD1306, "Hello World! ", 0, 0);
+  SSD1306_Puts(&SSD1306, "Hello World?", 0, 0);
   SSD1306_RefreshScreen(&SSD1306);
 
 
