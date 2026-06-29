@@ -160,8 +160,7 @@ extern "C" {
 
 #define WIDTH 128U
 #define HEIGHT 64U
-#define BLACK 0U
-#define WHITE 1U
+
 
 
 
@@ -194,6 +193,13 @@ typedef enum {
 
 } SSD1306_Configuration;
 
+typedef enum{
+    SSD1306_IDLE,
+    SSD1306_TRANSMITTING,
+    SSD1306_READY,
+} SSD1306_State;
+
+
 /* Now define the struct containing the function pointer */
 struct SSD1306_Typedef {
     I2C_HandleTypeDef *hi2c; 
@@ -202,6 +208,7 @@ struct SSD1306_Typedef {
     uint8_t i2c_address; 
     SSD1306_WriteCommand write_command;
     SSD1306_WriteData write_data;
+    SSD1306_State state;
     uint8_t current_x;
     uint8_t current_y;
     uint8_t inverted;
@@ -210,6 +217,7 @@ struct SSD1306_Typedef {
     uint8_t mode;
     
 };
+
 
 SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c, uint8_t i2c_address);
 
@@ -261,6 +269,8 @@ SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offs
 SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t line);
 
 SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode);
+
+SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef  *hi2c);
 
 
 

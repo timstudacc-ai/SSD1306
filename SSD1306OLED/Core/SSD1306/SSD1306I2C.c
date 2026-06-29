@@ -3,6 +3,8 @@
 #include "i2c.h"
 #include <stdint.h>
 #include <string.h>
+/* DMA buffer: first byte is control byte (DATA), rest is payload */
+static uint8_t dma_buffer[(HEIGHT * WIDTH / 8) + 1] = { SSD1306_SEND_DATA };
 SSD1306_Status_t SSD1306_write_command(SSD1306_Typedef *SSD1306, uint8_t* commands, uint8_t len){
     uint8_t buffer[32];
     uint8_t i;
@@ -26,14 +28,19 @@ SSD1306_Status_t SSD1306_write_command(SSD1306_Typedef *SSD1306, uint8_t* comman
 }
 
 SSD1306_Status_t SSD1306_write_data(SSD1306_Typedef *SSD1306, uint8_t* data, uint16_t len){
-    uint8_t buffer[(HEIGHT * WIDTH / 8)+1];
-    buffer[0] = SSD1306_SEND_DATA;
-    memcpy((void*)&buffer[1], (void*)data, len);
-    if (HAL_I2C_Master_Transmit(SSD1306->hi2c, SSD1306->i2c_address, buffer, (uint16_t)(len + 1U), 1000) != HAL_OK) {
+    memcpy((void*)&dma_buffer[1], (void*)data, len);
+    if (HAL_I2C_Master_Transmit_DMA(SSD1306->hi2c, SSD1306->i2c_address, dma_buffer, (uint16_t)(len + 1U)) != HAL_OK) {
         return SSD1306_ERROR;
     }
     return SSD1306_OK;
 
     
 
+}
+
+void HAL_I2C_MasterTxCpltCallback(I2C_HandleTypeDef *hi2c){
+    if (hi2c != NULL){
+        SSD1306_Transfer_Complete(hi2c);
+    
+    }
 }

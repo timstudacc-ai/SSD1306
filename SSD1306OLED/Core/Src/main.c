@@ -18,16 +18,16 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "gpio.h"
 #include "dma.h"
 #include "i2c.h"
-#include "fonts.h"
+#include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
 #include "SSD1306I2C.h"
-// #include "SSD1306I2C.h" // This file is included by SSD1306.h, so it's redundant here.
+#include "fonts.h"
+#include "SSD1306.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -35,9 +35,6 @@
 SSD1306_Typedef SSD1306;
 SSD1306_Status_t status = SSD1306_OK;
 FontDef Font_7x10;
-
-
-
 
 /* USER CODE END PTD */
 
@@ -104,29 +101,13 @@ int main(void)
   SSD1306_Font11x18Init(&SSD1306, &Font_7x10);
   SSD1306_SetDisplayON(&SSD1306);
   SSD1306_ChargePump(&SSD1306);
-  SetAdressingMode(&SSD1306,SSD1306_ADDR_MODE_HORIZ);
+  SetAdressingMode(&SSD1306, SSD1306_ADDR_MODE_HORIZ);
   SetColumnAddress(&SSD1306, 0, 127);
   SetPageAdress(&SSD1306, 0, 7);
-  SetInverse(&SSD1306);
+  SetNormal(&SSD1306);
   SSD1306_Clearscreen(&SSD1306);
-  SSD1306_Puts(&SSD1306, "Hello World?", 0, 0);
+  SSD1306_Puts(&SSD1306, "Hello World!", 0, 0);
   SSD1306_RefreshScreen(&SSD1306);
-
-
- 
-
-  
-  
-
- 
- 
-
-  
-
-
- 
-
-
 
   /* USER CODE END 2 */
 
@@ -135,10 +116,14 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    /* USER CODE BEGIN 3 */;
-   
 
-    
+    /* USER CODE BEGIN 3 */
+    SSD1306_Clearscreen(&SSD1306);
+    for(int y=0;y<64;y++){
+       SSD1306_Puts(&SSD1306, "Hello World?", 0, y);
+       SSD1306_RefreshScreen(&SSD1306);
+       HAL_Delay(100);
+     }
   }
   /* USER CODE END 3 */
 }

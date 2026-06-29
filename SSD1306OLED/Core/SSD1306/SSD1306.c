@@ -4,6 +4,12 @@
 #include <stdint.h>
 #include <string.h>
 
+SSD1306_State State = SSD1306_IDLE;
+
+I2C_HandleTypeDef *hi2c_temp_copy = NULL;
+
+
+
 SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c, uint8_t i2c_address)
 {
     if (SSD1306 == NULL || hi2c == NULL)
@@ -12,6 +18,7 @@ SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c,
     }
 
     SSD1306->hi2c = hi2c;
+    hi2c_temp_copy = hi2c;
     SSD1306->i2c_address = i2c_address;
     SSD1306->write_command = SSD1306_write_command;
     SSD1306->write_data = SSD1306_write_data;
@@ -139,7 +146,7 @@ SSD1306_Status_t SSD1306_Write_pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_
     SSD1306->current_x = x;
     SSD1306->current_y = y;
     uint16_t index = x + ((y / 8) * WIDTH);
-    if (SSD1306->inverted == SSD1306_Inversed)
+    if (SSD1306->inverted == SSD1306_NotInverted)
     {
         if (color)
         {
@@ -206,13 +213,14 @@ SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, ui
 {
     while (*str)
     {
-        /* Font is already a pointer, no need for &Font */
+        
         SSD1306_Putc(SSD1306, *str, x, y);
         x += SSD1306->Font->width + 1;
         if (x + SSD1306->Font->width >= WIDTH)
         {
             x = 0; /* Wrap to start of next line */
             y += SSD1306->Font->height + 1;
+            
         }
         str++;
     }
@@ -221,8 +229,18 @@ SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, ui
 
 SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306)
 {
+    if (SSD1306 == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
+    if(State == SSD1306_TRANSMITTING){
+        return SSD1306_BUSY;
+    }
+    State = SSD1306_TRANSMITTING;
+    
     if (SSD1306->write_data(SSD1306, SSD1306->buffer, HEIGHT * WIDTH / 8) != SSD1306_OK)
     {
+        State = SSD1306_IDLE;
         return SSD1306_ERROR;
     }
     return SSD1306_OK;
@@ -347,4 +365,22 @@ SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t l
         return SSD1306_ERROR;
     }
     return SSD1306_OK;
+}
+
+SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef *hi2c){
+    if (hi2c == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
+    if (hi2c != hi2c_temp_copy)
+    {
+        return SSD1306_ERROR;
+    }
+    if (State == SSD1306_TRANSMITTING)
+    {
+        State = SSD1306_READY;
+    }
+    return SSD1306_OK;
+
+
 }
