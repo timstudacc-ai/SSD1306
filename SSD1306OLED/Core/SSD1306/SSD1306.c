@@ -6,7 +6,9 @@
 
 SSD1306_State State = SSD1306_IDLE;
 
-I2C_HandleTypeDef *hi2c_temp_copy = NULL;
+
+SSD1306_Typedef *SSD1306_temp_copy = NULL;
+
 
 
 
@@ -16,9 +18,9 @@ SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c,
     {
         return SSD1306_ERROR;
     }
+    SSD1306_temp_copy = SSD1306;
 
     SSD1306->hi2c = hi2c;
-    hi2c_temp_copy = hi2c;
     SSD1306->i2c_address = i2c_address;
     SSD1306->write_command = SSD1306_write_command;
     SSD1306->write_data = SSD1306_write_data;
@@ -372,7 +374,7 @@ SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef *hi2c){
     {
         return SSD1306_NULLPTR;
     }
-    if (hi2c != hi2c_temp_copy)
+    if (hi2c != SSD1306_temp_copy->hi2c)
     {
         return SSD1306_ERROR;
     }
@@ -384,3 +386,4 @@ SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef *hi2c){
 
 
 }
+
