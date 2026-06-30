@@ -179,6 +179,7 @@ typedef struct FontDef FontDef;
 
 /* Define the function pointer type */
 typedef SSD1306_Status_t (*SSD1306_WriteCommand)(SSD1306_Typedef *SSD1306, uint8_t* commands, uint8_t len);
+typedef SSD1306_Status_t (*SSD1306_WriteCommandDMA)(SSD1306_Typedef *SSD1306, uint8_t* commands, uint8_t len);
 typedef SSD1306_Status_t (*SSD1306_WriteData)(SSD1306_Typedef *SSD1306, uint8_t* data, uint16_t len);
 typedef enum {
     SSD1306_None,
@@ -207,6 +208,7 @@ struct SSD1306_Typedef {
     uint8_t buffer[HEIGHT * WIDTH / 8];
     uint8_t i2c_address; 
     SSD1306_WriteCommand write_command;
+    SSD1306_WriteCommandDMA write_command_dma;
     SSD1306_WriteData write_data;
     SSD1306_State state;
     uint8_t current_x;

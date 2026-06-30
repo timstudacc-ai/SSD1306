@@ -28,6 +28,8 @@ SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c,
     SSD1306->i2c_address = i2c_address;
     SSD1306->write_command = SSD1306_write_command;
     SSD1306->write_data = SSD1306_write_data;
+    SSD1306->write_command_dma = SSD1306_write_commandDMA;
+    
 
     return SSD1306_OK;
 }
@@ -41,6 +43,11 @@ SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c,
  */
 SSD1306_Status_t SSD1306_ChargePump(SSD1306_Typedef *SSD1306)
 {
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
+   
     uint8_t commands[] = {SSD1306_CMD_CHARGE_PUMP, SSD1306_CHARGE_PUMP_ENABLE};
     if (SSD1306->write_command(SSD1306, commands, 2) != SSD1306_OK)
     {
@@ -57,6 +64,10 @@ SSD1306_Status_t SSD1306_ChargePump(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SSD1306_SetDisplayON(SSD1306_Typedef *SSD1306)
 {
+     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_DISPLAY_ON};
     if (SSD1306->write_command(SSD1306, commands, 1) != SSD1306_OK)
     {
@@ -73,6 +84,10 @@ SSD1306_Status_t SSD1306_SetDisplayON(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SSD1306_SetDisplayOFF(SSD1306_Typedef *SSD1306)
 {
+     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_DISPLAY_OFF};
     if (SSD1306->write_command(SSD1306, commands, 1) != SSD1306_OK)
     {
@@ -91,6 +106,10 @@ SSD1306_Status_t SSD1306_SetDisplayOFF(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SSD1306_Setcontrast(SSD1306_Typedef *SSD1306, uint8_t contrast)
 {
+     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_CONTRAST, contrast};
     if (SSD1306->write_command(SSD1306, commands, 2) != SSD1306_OK)
     {
@@ -107,6 +126,10 @@ SSD1306_Status_t SSD1306_Setcontrast(SSD1306_Typedef *SSD1306, uint8_t contrast)
  */
 SSD1306_Status_t Filldisplay(SSD1306_Typedef *SSD1306)
 {
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_ENTIRE_DISPLAY_ON};
     if (SSD1306->write_command(SSD1306, commands, 1) != SSD1306_OK)
     {
@@ -123,6 +146,10 @@ SSD1306_Status_t Filldisplay(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SetResumeRAMContent(SSD1306_Typedef *SSD1306)
 {
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_ENTIRE_DISPLAY_RESUME};
     if (SSD1306->write_command(SSD1306, commands, 1) != SSD1306_OK)
     {
@@ -139,6 +166,10 @@ SSD1306_Status_t SetResumeRAMContent(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SetInverse(SSD1306_Typedef *SSD1306)
 {
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_INVERSE_DISPLAY};
     if (SSD1306->write_command(SSD1306, commands, 1) != SSD1306_OK)
     {
@@ -156,6 +187,10 @@ SSD1306_Status_t SetInverse(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SetNormal(SSD1306_Typedef *SSD1306)
 {
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_NORMAL_DISPLAY};
     if (SSD1306->write_command(SSD1306, commands, 1) != SSD1306_OK)
     {
@@ -175,6 +210,10 @@ SSD1306_Status_t SetNormal(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SetAdressingMode(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_MEM_ADDR_MODE, mode};
     if (SSD1306->write_command(SSD1306, commands, 2) != SSD1306_OK)
     {
@@ -192,7 +231,10 @@ SSD1306_Status_t SetAdressingMode(SSD1306_Typedef *SSD1306, uint8_t mode)
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
 SSD1306_Status_t SetColumnAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end)
-{
+{   if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_COL_ADDR, start, end};
     if (SSD1306->write_command(SSD1306, commands, 3) != SSD1306_OK)
     {
@@ -211,6 +253,10 @@ SSD1306_Status_t SetColumnAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8
  */
 SSD1306_Status_t SetPageAdress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end)
 {
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
     uint8_t commands[] = {SSD1306_CMD_SET_PAGE_ADDR, start, end};
     if (SSD1306->write_command(SSD1306, commands, 3) != SSD1306_OK)
     {
@@ -357,7 +403,7 @@ SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, ui
  */
 SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306)
 {
-    if (SSD1306 == NULL)
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
@@ -382,9 +428,9 @@ SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306)
 {
-    if (SSD1306 == NULL)
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
-        return SSD1306_ERROR;
+        return SSD1306_NULLPTR;
     }
     memset(SSD1306->buffer, 0, HEIGHT * WIDTH / 8);
     return SSD1306_OK;
@@ -399,7 +445,7 @@ SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306)
  */
 SSD1306_Status_t SSD1306_FlipHorizontalMode(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
-    if (SSD1306 == NULL)
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
@@ -424,7 +470,7 @@ SSD1306_Status_t SSD1306_FlipHorizontalMode(SSD1306_Typedef *SSD1306, uint8_t mo
  */
 SSD1306_Status_t SSD1306_FlipverticalMode(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
-    if (SSD1306 == NULL)
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
@@ -450,7 +496,7 @@ SSD1306_Status_t SSD1306_FlipverticalMode(SSD1306_Typedef *SSD1306, uint8_t mode
  */
 SSD1306_Status_t SSD1306_SetMultiplexRation(SSD1306_Typedef *SSD1306, uint8_t ratio)
 {
-    if (SSD1306 == NULL)
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
@@ -476,7 +522,7 @@ SSD1306_Status_t SSD1306_SetMultiplexRation(SSD1306_Typedef *SSD1306, uint8_t ra
  */
 SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offset)
 {
-    if (SSD1306 == NULL)
+   if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
@@ -484,8 +530,15 @@ SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offs
     {
         return SSD1306_ERROR;
     }
+    /*The conditional applied for this specific command
+    because it should be sent multiple times dynamicly*/
+    if (State == SSD1306_TRANSMITTING)
+    {
+        return SSD1306_BUSY;
+    }
+    State = SSD1306_TRANSMITTING;
     uint8_t commands[] = {SSD1306_CMD_SET_DISPLAY_OFFSET, offset};
-    if (SSD1306->write_command(SSD1306, commands, 2) != SSD1306_OK)
+    if (SSD1306->write_command_dma(SSD1306, commands, 2) != SSD1306_OK)
     {
         return SSD1306_ERROR;
     }
@@ -502,7 +555,7 @@ SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offs
  */
 SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
-    if (SSD1306 == NULL)
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
@@ -530,7 +583,7 @@ SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode
  */
 SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t line)
 {
-    if (SSD1306 == NULL)
+   if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
@@ -538,8 +591,15 @@ SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t l
     {
         return SSD1306_ERROR;
     }
+    /*Nedded here because this command can be used 
+    to create scrolling effect*/
+    if (State == SSD1306_TRANSMITTING)
+    {
+        return SSD1306_BUSY;
+    }
+    State = SSD1306_TRANSMITTING;
     uint8_t commands[] = {SSD1306_SET_DISPLAY_START_LINE_COMMAND(line)};
-    if (SSD1306->write_command(SSD1306, commands, 1) != SSD1306_OK)
+    if (SSD1306->write_command_dma(SSD1306, commands, 1) != SSD1306_OK)
     {
         return SSD1306_ERROR;
     }

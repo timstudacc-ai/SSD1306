@@ -11,6 +11,9 @@ extern "C" {
 
 SSD1306_Status_t SSD1306_write_command(SSD1306_Typedef *SSD1306, uint8_t* commands, uint8_t len);
 
+SSD1306_Status_t SSD1306_write_commandDMA(SSD1306_Typedef *SSD1306, uint8_t* commands, uint8_t len);
+
+
 SSD1306_Status_t SSD1306_write_data(SSD1306_Typedef *SSD1306, uint8_t* data, uint16_t len);
 
 
