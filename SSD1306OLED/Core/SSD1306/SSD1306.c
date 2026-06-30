@@ -148,8 +148,7 @@ SSD1306_Status_t SSD1306_Write_pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_
     SSD1306->current_x = x;
     SSD1306->current_y = y;
     uint16_t index = x + ((y / 8) * WIDTH);
-    if (SSD1306->inverted == SSD1306_NotInverted)
-    {
+   
         if (color)
         {
 
@@ -160,20 +159,10 @@ SSD1306_Status_t SSD1306_Write_pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_
             SSD1306->buffer[index] &= ~(1 << y % 8);
         }
         return SSD1306_OK;
-    }
-    else
-    {
-        if (color)
-        {
-            SSD1306->buffer[index] &= ~(1 << y % 8);
-        }
-        else
-        {
-            SSD1306->buffer[index] |= 1 << y % 8;
-        }
-        return SSD1306_OK;
-    }
-}
+    
+    
+      }
+
 
 SSD1306_Status_t SSD1306_Putc(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8_t y)
 {

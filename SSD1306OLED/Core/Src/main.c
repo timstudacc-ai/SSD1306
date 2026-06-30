@@ -111,7 +111,7 @@ int main(void)
   SetAdressingMode(&SSD1306, SSD1306_ADDR_MODE_HORIZ);
   SetColumnAddress(&SSD1306, 0, 127);
   SetPageAdress(&SSD1306, 0, 7);
-  SetNormal(&SSD1306);
+  SetInverse(&SSD1306);
   SSD1306_Clearscreen(&SSD1306);
 
   /* USER CODE END 2 */
