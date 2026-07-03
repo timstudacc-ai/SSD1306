@@ -210,13 +210,16 @@ struct SSD1306_Typedef {
     SSD1306_WriteCommand write_command;
     SSD1306_WriteCommandDMA write_command_dma;
     SSD1306_WriteData write_data;
-    SSD1306_State state;
     uint8_t current_x;
     uint8_t current_y;
     uint8_t inverted;
-    uint8_t initialized;
     uint8_t contrast;
     uint8_t mode;
+    uint8_t frequency;
+    uint8_t divide_ratio;
+    uint8_t phase1;
+    uint8_t phase2;
+    uint8_t VCOMH;
     
 };
 
@@ -273,6 +276,13 @@ SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t l
 SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode);
 
 SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef  *hi2c);
+
+SSD1306_Status_t SSD1306_Set_DivideRatio_and_Freq(SSD1306_Typedef *SSD1306, uint8_t ration, uint8_t freq);
+
+SSD1306_Status_t SSD1306_Set_start_phase(SSD1306_Typedef *SSD1306, uint8_t phase1, uint8_t phase2);
+
+SSD1306_Status_t SSD1306_Set_VCOMH(SSD1306_Typedef *SSD1306, uint8_t level);
+
 
 
 

@@ -605,6 +605,36 @@ SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t l
     }
     return SSD1306_OK;
 }
+/**
+ * @brief  Sets Display Clock Divide Ratio and Oscillator Frequency (0xD5).
+ * @details Configures the display clock divider and the oscillator frequency. 
+ *          Refer to Datasheet Page 32.
+ * @param  SSD1306 Pointer to the main SSD1306 handle structure.
+ * @param  ratio Divide ratio from 0 to 15 (value + 1).
+ * @param  freqency_multiplier Oscillator frequency from 0 to 15.
+ * @retval SSD1306_Status_t Status of the I2C transmission.
+ */
+SSD1306_Status_t SSD1306_Set_DivideRatio_and_Freq(SSD1306_Typedef *SSD1306, uint8_t ratio, uint8_t freqency_multiplier)
+{
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
+    if (ratio > 15 || freqency_multiplier > 15) {
+        return SSD1306_ERROR;
+    }
+    uint8_t byte_command = (ratio | (freqency_multiplier << SSD1306_CLOCK_OSC_FREQ_POS));
+    uint8_t commands[] = {SSD1306_CMD_SET_DISPLAY_CLOCK_DIV, byte_command};
+    if (SSD1306->write_command(SSD1306, commands, 2) != SSD1306_OK)
+    {
+        return SSD1306_ERROR;
+    }
+    return SSD1306_OK;
+}
+
+
+    
+
 
 /**
  * @brief  Interrupt callback triggered by successful DMA transmission.
@@ -628,3 +658,55 @@ SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef *hi2c){
     }
     return SSD1306_OK;
 }
+
+/**
+ * @brief  Sets the Pre-charge Period (0xD9).
+ * @details Configures the phase 1 and phase 2 periods of the pre-charge phase.
+ *          Refer to Datasheet Page 32.
+ * @param  SSD1306 Pointer to the main SSD1306 handle structure.
+ * @param  phase1 Phase 1 period in DCLKs (1 to 15).
+ * @param  phase2 Phase 2 period in DCLKs (1 to 15).
+ * @retval SSD1306_Status_t Status of the I2C transmission.
+ */
+SSD1306_Status_t SSD1306_Set_start_phase(SSD1306_Typedef *SSD1306, uint8_t phase1, uint8_t phase2){
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
+    if (phase1 > 15 || phase2 > 15 || phase1 ==0 || phase2 == 0) {
+        return SSD1306_ERROR;
+}
+    uint8_t byte_command = phase1 | (phase2 << SSD1306_PRECHARGE_PHASE2_POS);
+    uint8_t commands[] = {SSD1306_CMD_SET_PRECHARGE_PERIOD, byte_command};
+    if (SSD1306->write_command(SSD1306, commands, 2) != SSD1306_OK)
+    {
+        return SSD1306_ERROR;
+    }
+    return SSD1306_OK;
+}
+
+/**
+ * @brief  Sets the VCOMH Deselect Level (0xDB).
+ * @details Adjusts the VCOMH regulator output which affects the contrast and brightness.
+ *          Refer to Datasheet Page 32.
+ * @param  SSD1306 Pointer to the main SSD1306 handle structure.
+ * @param  level The VCOMH deselect level (e.g., SSD1306_VCOMH_0_77_VCC).
+ * @retval SSD1306_Status_t Status of the I2C transmission.
+ */
+SSD1306_Status_t SSD1306_Set_VCOMH(SSD1306_Typedef *SSD1306, uint8_t level){
+    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
+    {
+        return SSD1306_NULLPTR;
+    }
+    if (level != SSD1306_VCOMH_0_65_VCC && level != SSD1306_VCOMH_0_77_VCC && level != SSD1306_VCOMH_0_83_VCC) {
+        return SSD1306_ERROR;
+    }
+    uint8_t commands[] = {SSD1306_CMD_SET_VCOMH_DESELECT, level};
+    if (SSD1306->write_command(SSD1306, commands, 2) != SSD1306_OK)
+    {
+        return SSD1306_ERROR;
+    }
+    return SSD1306_OK;
+
+}
+
