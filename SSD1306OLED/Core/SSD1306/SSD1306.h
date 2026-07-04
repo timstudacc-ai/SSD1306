@@ -195,7 +195,6 @@ typedef enum {
 } SSD1306_Configuration;
 
 typedef enum{
-    SSD1306_IDLE,
     SSD1306_TRANSMITTING,
     SSD1306_READY,
 } SSD1306_State;
@@ -224,62 +223,62 @@ struct SSD1306_Typedef {
 };
 
 
-SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c, uint8_t i2c_address);
+SSD1306_Status_t SSD1306_Init_Driver(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c, uint8_t i2c_address);
 
 
-SSD1306_Status_t SSD1306_SetDisplayON(SSD1306_Typedef *SSD1306);
+SSD1306_Status_t SSD1306_Set_DisplayON(SSD1306_Typedef *SSD1306);
 
-SSD1306_Status_t SSD1306_SetDisplayOFF(SSD1306_Typedef *SSD1306);
-
-
-SSD1306_Status_t SSD1306_Setcontrast(SSD1306_Typedef *SSD1306, uint8_t contrast);
-
-SSD1306_Status_t Filldisplay(SSD1306_Typedef *SSD1306);
+SSD1306_Status_t SSD1306_Set_DisplayOFF(SSD1306_Typedef *SSD1306);
 
 
-SSD1306_Status_t SetInverse(SSD1306_Typedef *SSD1306);
+SSD1306_Status_t SSD1306_Set_Contrast(SSD1306_Typedef *SSD1306, uint8_t contrast);
 
-SSD1306_Status_t SetNormal(SSD1306_Typedef *SSD1306); 
-
-SSD1306_Status_t SetResumeRAMContent(SSD1306_Typedef *SSD1306);
-
-SSD1306_Status_t SetAdressingMode(SSD1306_Typedef *SSD1306, uint8_t mode);
-
-SSD1306_Status_t SetColumnAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end);
+SSD1306_Status_t SSD1306_Set_EntireDisplayON(SSD1306_Typedef *SSD1306);
 
 
-SSD1306_Status_t SetPageAdress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end);
+SSD1306_Status_t SSD1306_Set_InverseDisplay(SSD1306_Typedef *SSD1306);
 
-SSD1306_Status_t SSD1306_ChargePump(SSD1306_Typedef *SSD1306);
+SSD1306_Status_t SSD1306_Set_NormalDisplay(SSD1306_Typedef *SSD1306); 
 
-SSD1306_Status_t SSD1306_Write_pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_t y, uint8_t color);
+SSD1306_Status_t SSD1306_Set_EntireDisplayResume(SSD1306_Typedef *SSD1306);
 
-SSD1306_Status_t SSD1306_Putc(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8_t y);
+SSD1306_Status_t SSD1306_Set_AddressingMode(SSD1306_Typedef *SSD1306, uint8_t mode);
 
-SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, uint8_t y);
-
-SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306);
-
-SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306);
-
-SSD1306_Status_t SSD1306_FlipHorizontalMode(SSD1306_Typedef *SSD1306, uint8_t mode);
-
-SSD1306_Status_t SSD1306_FlipverticalMode(SSD1306_Typedef *SSD1306, uint8_t mode);
-
-SSD1306_Status_t SSD1306_SetMultiplexRation(SSD1306_Typedef *SSD1306, uint8_t ratio);
-
-SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offset);
+SSD1306_Status_t SSD1306_Set_ColumnAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end);
 
 
-SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t line);
+SSD1306_Status_t SSD1306_Set_PageAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end);
 
-SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode);
+SSD1306_Status_t SSD1306_Set_ChargePump(SSD1306_Typedef *SSD1306);
 
-SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef  *hi2c);
+SSD1306_Status_t SSD1306_Draw_Pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_t y, uint8_t color);
 
-SSD1306_Status_t SSD1306_Set_DivideRatio_and_Freq(SSD1306_Typedef *SSD1306, uint8_t ration, uint8_t freq);
+SSD1306_Status_t SSD1306_Draw_Char(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8_t y);
 
-SSD1306_Status_t SSD1306_Set_start_phase(SSD1306_Typedef *SSD1306, uint8_t phase1, uint8_t phase2);
+SSD1306_Status_t SSD1306_Draw_String(SSD1306_Typedef *SSD1306, char *str, uint8_t x, uint8_t y);
+
+SSD1306_Status_t SSD1306_Refresh_Screen(SSD1306_Typedef *SSD1306);
+
+SSD1306_Status_t SSD1306_Clear_Screen(SSD1306_Typedef *SSD1306);
+
+SSD1306_Status_t SSD1306_Set_HorizontalFlip(SSD1306_Typedef *SSD1306, uint8_t mode);
+
+SSD1306_Status_t SSD1306_Set_VerticalFlip(SSD1306_Typedef *SSD1306, uint8_t mode);
+
+SSD1306_Status_t SSD1306_Set_MultiplexRatio(SSD1306_Typedef *SSD1306, uint8_t ratio);
+
+SSD1306_Status_t SSD1306_Set_DisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offset);
+
+
+SSD1306_Status_t SSD1306_Set_DisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t line);
+
+SSD1306_Status_t SSD1306_Set_ComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode);
+
+SSD1306_Status_t SSD1306_Callback_TransferComplete(I2C_HandleTypeDef  *hi2c);
+
+SSD1306_Status_t SSD1306_Set_DivideRatioAndFreq(SSD1306_Typedef *SSD1306, uint8_t ration, uint8_t freq);
+
+SSD1306_Status_t SSD1306_Set_PrechargePeriod(SSD1306_Typedef *SSD1306, uint8_t phase1, uint8_t phase2);
 
 SSD1306_Status_t SSD1306_Set_VCOMH(SSD1306_Typedef *SSD1306, uint8_t level);
 

@@ -4,8 +4,8 @@
 #include <stdint.h>
 #include <string.h>
 
-SSD1306_State State = SSD1306_IDLE;
-SSD1306_Typedef *SSD1306_temp_copy = NULL;
+SSD1306_State SSD1306_GlobalState = SSD1306_READY;
+SSD1306_Typedef *SSD1306_GlobalHandle = NULL;
 
 /**
  * @brief  Initializes the SSD1306 driver and binds the hardware I2C handle.
@@ -16,13 +16,13 @@ SSD1306_Typedef *SSD1306_temp_copy = NULL;
  * @param  i2c_address The 8-bit shifted I2C hardware address of the display.
  * @retval SSD1306_Status_t SSD1306_OK on success, SSD1306_ERROR on null pointers.
  */
-SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c, uint8_t i2c_address)
+SSD1306_Status_t SSD1306_Init_Driver(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c, uint8_t i2c_address)
 {
     if (SSD1306 == NULL || hi2c == NULL)
     {
         return SSD1306_ERROR;
     }
-    SSD1306_temp_copy = SSD1306;
+    SSD1306_GlobalHandle = SSD1306;
 
     SSD1306->hi2c = hi2c;
     SSD1306->i2c_address = i2c_address;
@@ -41,7 +41,7 @@ SSD1306_Status_t SSD1306_Init(SSD1306_Typedef *SSD1306, I2C_HandleTypeDef *hi2c,
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_ChargePump(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Set_ChargePump(SSD1306_Typedef *SSD1306)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -62,7 +62,7 @@ SSD1306_Status_t SSD1306_ChargePump(SSD1306_Typedef *SSD1306)
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_SetDisplayON(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Set_DisplayON(SSD1306_Typedef *SSD1306)
 {
      if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -82,7 +82,7 @@ SSD1306_Status_t SSD1306_SetDisplayON(SSD1306_Typedef *SSD1306)
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_SetDisplayOFF(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Set_DisplayOFF(SSD1306_Typedef *SSD1306)
 {
      if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -104,7 +104,7 @@ SSD1306_Status_t SSD1306_SetDisplayOFF(SSD1306_Typedef *SSD1306)
  * @param  contrast 8-bit contrast value (0x00 to 0xFF). Reset default is 0x7F.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_Setcontrast(SSD1306_Typedef *SSD1306, uint8_t contrast)
+SSD1306_Status_t SSD1306_Set_Contrast(SSD1306_Typedef *SSD1306, uint8_t contrast)
 {
      if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -124,7 +124,7 @@ SSD1306_Status_t SSD1306_Setcontrast(SSD1306_Typedef *SSD1306, uint8_t contrast)
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t Filldisplay(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Set_EntireDisplayON(SSD1306_Typedef *SSD1306)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -144,7 +144,7 @@ SSD1306_Status_t Filldisplay(SSD1306_Typedef *SSD1306)
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SetResumeRAMContent(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Set_EntireDisplayResume(SSD1306_Typedef *SSD1306)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -164,7 +164,7 @@ SSD1306_Status_t SetResumeRAMContent(SSD1306_Typedef *SSD1306)
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SetInverse(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Set_InverseDisplay(SSD1306_Typedef *SSD1306)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -185,7 +185,7 @@ SSD1306_Status_t SetInverse(SSD1306_Typedef *SSD1306)
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SetNormal(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Set_NormalDisplay(SSD1306_Typedef *SSD1306)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -208,7 +208,7 @@ SSD1306_Status_t SetNormal(SSD1306_Typedef *SSD1306)
  * @param  mode 0x00 for Horizontal, 0x01 for Vertical, 0x02 for Page mode.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SetAdressingMode(SSD1306_Typedef *SSD1306, uint8_t mode)
+SSD1306_Status_t SSD1306_Set_AddressingMode(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -230,7 +230,7 @@ SSD1306_Status_t SetAdressingMode(SSD1306_Typedef *SSD1306, uint8_t mode)
  * @param  end End column address (0x7F maximum).
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SetColumnAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end)
+SSD1306_Status_t SSD1306_Set_ColumnAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end)
 {   if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
         return SSD1306_NULLPTR;
@@ -251,7 +251,7 @@ SSD1306_Status_t SetColumnAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8
  * @param  end End page address (0x07 maximum).
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SetPageAdress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end)
+SSD1306_Status_t SSD1306_Set_PageAddress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t end)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -277,7 +277,7 @@ SSD1306_Status_t SetPageAdress(SSD1306_Typedef *SSD1306, uint8_t start, uint8_t 
  * @param  color 1 to draw the pixel, 0 to clear the pixel.
  * @retval SSD1306_Status_t SSD1306_OK on success, SSD1306_ERROR if out of bounds.
  */
-SSD1306_Status_t SSD1306_Write_pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_t y, uint8_t color)
+SSD1306_Status_t SSD1306_Draw_Pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_t y, uint8_t color)
 {
     /* Out of bounds clipping shield. Rejecting pixels safely prevents buffer overflows. */
     if (x >= WIDTH || y >= HEIGHT)
@@ -314,7 +314,7 @@ SSD1306_Status_t SSD1306_Write_pixel(SSD1306_Typedef *SSD1306, uint8_t x, uint8_
  * @param  y The starting Y coordinate.
  * @retval SSD1306_Status_t SSD1306_OK on success.
  */
-SSD1306_Status_t SSD1306_Putc(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8_t y)
+SSD1306_Status_t SSD1306_Draw_Char(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8_t y)
 {
     if (SSD1306 == NULL)
     {
@@ -351,14 +351,14 @@ SSD1306_Status_t SSD1306_Putc(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8
              */
             if ((data << j) & 0x8000)
             {
-                if (SSD1306_Write_pixel(SSD1306, x + j, y + i, 1) != SSD1306_OK)
+                if (SSD1306_Draw_Pixel(SSD1306, x + j, y + i, 1) != SSD1306_OK)
                 {
                     return SSD1306_ERROR;
                 }
             }
             else
             {
-                if (SSD1306_Write_pixel(SSD1306, x + j, y + i, 0) != SSD1306_OK)
+                if (SSD1306_Draw_Pixel(SSD1306, x + j, y + i, 0) != SSD1306_OK)
                 {
                     return SSD1306_ERROR;
                 }
@@ -378,11 +378,11 @@ SSD1306_Status_t SSD1306_Putc(SSD1306_Typedef *SSD1306, char c, uint8_t x, uint8
  * @param  y Starting Y coordinate.
  * @retval SSD1306_Status_t SSD1306_OK on success.
  */
-SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, uint8_t y)
+SSD1306_Status_t SSD1306_Draw_String(SSD1306_Typedef *SSD1306, char *str, uint8_t x, uint8_t y)
 {
     while (*str)
     {
-        SSD1306_Putc(SSD1306, *str, x, y);
+        SSD1306_Draw_Char(SSD1306, *str, x, y);
         x += SSD1306->Font->width + 1;
         if (x + SSD1306->Font->width >= WIDTH)
         {
@@ -401,20 +401,20 @@ SSD1306_Status_t SSD1306_Puts(SSD1306_Typedef *SSD1306, char *str, uint8_t x, ui
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t SSD1306_OK if transmission started, SSD1306_BUSY if already transmitting.
  */
-SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Refresh_Screen(SSD1306_Typedef *SSD1306)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
         return SSD1306_NULLPTR;
     }
-    if(State == SSD1306_TRANSMITTING){
+    if(SSD1306_GlobalState == SSD1306_TRANSMITTING){
         return SSD1306_BUSY;
     }
-    State = SSD1306_TRANSMITTING;
+    SSD1306_GlobalState = SSD1306_TRANSMITTING;
     
     if (SSD1306->write_data(SSD1306, SSD1306->buffer, HEIGHT * WIDTH / 8) != SSD1306_OK)
     {
-        State = SSD1306_IDLE;
+        SSD1306_GlobalState = SSD1306_READY;
         return SSD1306_ERROR;
     }
     return SSD1306_OK;
@@ -426,7 +426,7 @@ SSD1306_Status_t SSD1306_RefreshScreen(SSD1306_Typedef *SSD1306)
  * @param  SSD1306 Pointer to the main SSD1306 handle structure.
  * @retval SSD1306_Status_t SSD1306_OK on success.
  */
-SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306)
+SSD1306_Status_t SSD1306_Clear_Screen(SSD1306_Typedef *SSD1306)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
@@ -443,7 +443,7 @@ SSD1306_Status_t SSD1306_Clearscreen(SSD1306_Typedef *SSD1306)
  * @param  mode 0xA0 for normal mapping (Col 0 -> SEG0), 0xA1 for flip mapping (Col 127 -> SEG0).
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_FlipHorizontalMode(SSD1306_Typedef *SSD1306, uint8_t mode)
+SSD1306_Status_t SSD1306_Set_HorizontalFlip(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
@@ -468,7 +468,7 @@ SSD1306_Status_t SSD1306_FlipHorizontalMode(SSD1306_Typedef *SSD1306, uint8_t mo
  * @param  mode 0xC0 for normal mode, 0xC8 for remapped mode.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_FlipverticalMode(SSD1306_Typedef *SSD1306, uint8_t mode)
+SSD1306_Status_t SSD1306_Set_VerticalFlip(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
@@ -494,7 +494,7 @@ SSD1306_Status_t SSD1306_FlipverticalMode(SSD1306_Typedef *SSD1306, uint8_t mode
  * @param  ratio The multiplex ratio (1 to 64). Factory default is 0x3F (64MUX).
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_SetMultiplexRation(SSD1306_Typedef *SSD1306, uint8_t ratio)
+SSD1306_Status_t SSD1306_Set_MultiplexRatio(SSD1306_Typedef *SSD1306, uint8_t ratio)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
@@ -520,7 +520,7 @@ SSD1306_Status_t SSD1306_SetMultiplexRation(SSD1306_Typedef *SSD1306, uint8_t ra
  * @param  offset The number of rows to shift (0 to 63).
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offset)
+SSD1306_Status_t SSD1306_Set_DisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offset)
 {
    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
@@ -532,11 +532,11 @@ SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offs
     }
     /*The conditional applied for this specific command
     because it should be sent multiple times dynamicly*/
-    if (State == SSD1306_TRANSMITTING)
+    if (SSD1306_GlobalState == SSD1306_TRANSMITTING)
     {
         return SSD1306_BUSY;
     }
-    State = SSD1306_TRANSMITTING;
+    SSD1306_GlobalState = SSD1306_TRANSMITTING;
     uint8_t commands[] = {SSD1306_CMD_SET_DISPLAY_OFFSET, offset};
     if (SSD1306->write_command_dma(SSD1306, commands, 2) != SSD1306_OK)
     {
@@ -553,7 +553,7 @@ SSD1306_Status_t SSD1306_SetDisplayOffset(SSD1306_Typedef *SSD1306, uint8_t offs
  * @param  mode 0x02, 0x12, 0x22, or 0x32 configuring Sequential/Alternative and L/R remap.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode)
+SSD1306_Status_t SSD1306_Set_ComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
@@ -581,7 +581,7 @@ SSD1306_Status_t SSD1306_SetComPinsConfig(SSD1306_Typedef *SSD1306, uint8_t mode
  * @param  line The RAM row to map (0 to 63).
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t line)
+SSD1306_Status_t SSD1306_Set_DisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t line)
 {
    if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_data == NULL)
     {
@@ -593,11 +593,11 @@ SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t l
     }
     /*Nedded here because this command can be used 
     to create scrolling effect*/
-    if (State == SSD1306_TRANSMITTING)
+    if (SSD1306_GlobalState == SSD1306_TRANSMITTING)
     {
         return SSD1306_BUSY;
     }
-    State = SSD1306_TRANSMITTING;
+    SSD1306_GlobalState = SSD1306_TRANSMITTING;
     uint8_t commands[] = {SSD1306_SET_DISPLAY_START_LINE_COMMAND(line)};
     if (SSD1306->write_command_dma(SSD1306, commands, 1) != SSD1306_OK)
     {
@@ -614,7 +614,7 @@ SSD1306_Status_t SSD1306_SetDisplayStartLine(SSD1306_Typedef *SSD1306, uint8_t l
  * @param  freqency_multiplier Oscillator frequency from 0 to 15.
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_Set_DivideRatio_and_Freq(SSD1306_Typedef *SSD1306, uint8_t ratio, uint8_t freqency_multiplier)
+SSD1306_Status_t SSD1306_Set_DivideRatioAndFreq(SSD1306_Typedef *SSD1306, uint8_t ratio, uint8_t freqency_multiplier)
 {
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
@@ -639,22 +639,22 @@ SSD1306_Status_t SSD1306_Set_DivideRatio_and_Freq(SSD1306_Typedef *SSD1306, uint
 /**
  * @brief  Interrupt callback triggered by successful DMA transmission.
  * @details Resets the global transmission state machine back to READY, unblocking
- *          the next call to SSD1306_RefreshScreen.
+ *          the next call to SSD1306_Refresh_Screen.
  * @param  hi2c Pointer to the STM32 HAL I2C handle that finished transmitting.
  * @retval SSD1306_Status_t SSD1306_OK on success.
  */
-SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef *hi2c){
+SSD1306_Status_t SSD1306_Callback_TransferComplete(I2C_HandleTypeDef *hi2c){
     if (hi2c == NULL)
     {
         return SSD1306_NULLPTR;
     }
-    if (hi2c != SSD1306_temp_copy->hi2c)
+    if (hi2c != SSD1306_GlobalHandle->hi2c)
     {
         return SSD1306_ERROR;
     }
-    if (State == SSD1306_TRANSMITTING)
+    if (SSD1306_GlobalState == SSD1306_TRANSMITTING)
     {
-        State = SSD1306_READY;
+        SSD1306_GlobalState = SSD1306_READY;
     }
     return SSD1306_OK;
 }
@@ -668,7 +668,7 @@ SSD1306_Status_t SSD1306_Transfer_Complete(I2C_HandleTypeDef *hi2c){
  * @param  phase2 Phase 2 period in DCLKs (1 to 15).
  * @retval SSD1306_Status_t Status of the I2C transmission.
  */
-SSD1306_Status_t SSD1306_Set_start_phase(SSD1306_Typedef *SSD1306, uint8_t phase1, uint8_t phase2){
+SSD1306_Status_t SSD1306_Set_PrechargePeriod(SSD1306_Typedef *SSD1306, uint8_t phase1, uint8_t phase2){
     if (SSD1306 == NULL || SSD1306->hi2c == NULL || SSD1306->write_command == NULL)
     {
         return SSD1306_NULLPTR;

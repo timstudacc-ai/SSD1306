@@ -119,33 +119,33 @@ int main(void) {
 
 
     /* Bind hardware interfaces first */
-    if (SSD1306_Init(&SSD1306, &hi2c2, SSD1306_I2C_ADDRESS) != SSD1306_OK) {
+    if (SSD1306_Init_Driver(&SSD1306, &hi2c2, SSD1306_I2C_ADDRESS) != SSD1306_OK) {
         Error_Handler();
     }
 
     /* --- Initialization Sequence from Datasheet --- */
-    SSD1306_SetMultiplexRation(&SSD1306, SSD1306_MUX_RATIO_64);
+    SSD1306_Set_MultiplexRatio(&SSD1306, SSD1306_MUX_RATIO_64);
     
     /* DMA commands must be polled during boot to prevent BUSY errors */
-    while(SSD1306_SetDisplayOffset(&SSD1306, 0) == SSD1306_BUSY);
-    while(SSD1306_SetDisplayStartLine(&SSD1306, 0) == SSD1306_BUSY);
+    while(SSD1306_Set_DisplayOffset(&SSD1306, 0) == SSD1306_BUSY);
+    while(SSD1306_Set_DisplayStartLine(&SSD1306, 0) == SSD1306_BUSY);
     
-    SSD1306_FlipHorizontalMode(&SSD1306, SSD1306_CMD_SET_SEG_REMAP_NORMAL);
-    SSD1306_FlipverticalMode(&SSD1306, SSD1306_CMD_SET_COM_SCAN_NORMAL);
-    SSD1306_SetComPinsConfig(&SSD1306, SSD1306_COM_PINS_ALT_NO_REMAP);
-    SSD1306_Setcontrast(&SSD1306, SSD1306_CONTRAST_DEFAULT);
-    SetResumeRAMContent(&SSD1306);
-    SetNormal(&SSD1306);
-    SSD1306_Set_DivideRatio_and_Freq(&SSD1306, 0, 8);
-    SSD1306_Set_start_phase(&SSD1306, 2, 2);
+    SSD1306_Set_HorizontalFlip(&SSD1306, SSD1306_CMD_SET_SEG_REMAP_NORMAL);
+    SSD1306_Set_VerticalFlip(&SSD1306, SSD1306_CMD_SET_COM_SCAN_NORMAL);
+    SSD1306_Set_ComPinsConfig(&SSD1306, SSD1306_COM_PINS_ALT_NO_REMAP);
+    SSD1306_Set_Contrast(&SSD1306, SSD1306_CONTRAST_DEFAULT);
+    SSD1306_Set_EntireDisplayResume(&SSD1306);
+    SSD1306_Set_NormalDisplay(&SSD1306);
+    SSD1306_Set_DivideRatioAndFreq(&SSD1306, 0, 8);
+    SSD1306_Set_PrechargePeriod(&SSD1306, 2, 2);
     SSD1306_Set_VCOMH(&SSD1306, SSD1306_VCOMH_0_77_VCC);
-    SSD1306_ChargePump(&SSD1306);
-    SSD1306_SetDisplayON(&SSD1306);
+    SSD1306_Set_ChargePump(&SSD1306);
+    SSD1306_Set_DisplayON(&SSD1306);
 
     /* --- Driver Level Setup --- */
-    SetAdressingMode(&SSD1306, SSD1306_ADDR_MODE_HORIZ);
-    SetColumnAddress(&SSD1306, 0, 127);
-    SetPageAdress(&SSD1306, 0, 7);
+    SSD1306_Set_AddressingMode(&SSD1306, SSD1306_ADDR_MODE_HORIZ);
+    SSD1306_Set_ColumnAddress(&SSD1306, 0, 127);
+    SSD1306_Set_PageAddress(&SSD1306, 0, 7);
     
     SSD1306_Font11x18Init(&SSD1306, &Font_7x10);
 
@@ -161,14 +161,14 @@ int main(void) {
             last_tick = HAL_GetTick();
             
             /* Wipe the local RAM buffer clean */
-            SSD1306_Clearscreen(&SSD1306);
+            SSD1306_Clear_Screen(&SSD1306);
             
             if (counter < 64) {
                 /* Render text into the local RAM buffer */
-                SSD1306_Puts(&SSD1306, "Hello World!", 0, counter);
+                SSD1306_Draw_String(&SSD1306, "Hello World!", 0, counter);
                 
                 /* Flush the buffer to the hardware via non-blocking DMA */
-                SSD1306_RefreshScreen(&SSD1306);
+                SSD1306_Refresh_Screen(&SSD1306);
                 counter++;
             } else {
                 counter = 0;

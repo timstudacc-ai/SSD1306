@@ -59,7 +59,7 @@ SSD1306_Status_t SSD1306_write_data(SSD1306_Typedef *SSD1306, uint8_t* data, uin
 
 void HAL_I2C_MasterTxCpltCallback(I2C_HandleTypeDef *hi2c){
     if (hi2c != NULL){
-        SSD1306_Transfer_Complete(hi2c);
+         SSD1306_Callback_TransferComplete(hi2c);
     
     }
 }

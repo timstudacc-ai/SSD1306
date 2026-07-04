@@ -103,55 +103,55 @@ int main(void)
   /* USER CODE BEGIN 2 */
   
   /* Bind hardware interfaces first */
-  SSD1306_Init(&SSD1306, &hi2c2, SSD1306_I2C_ADDRESS);
+  SSD1306_Init_Driver(&SSD1306, &hi2c2, SSD1306_I2C_ADDRESS);
 
   /* --- Initialization Sequence from Datasheet --- */
   /* 1. Set MUX Ratio (A8h, 3Fh) */
-  SSD1306_SetMultiplexRation(&SSD1306, SSD1306_MUX_RATIO_64);
+  SSD1306_Set_MultiplexRatio(&SSD1306, SSD1306_MUX_RATIO_64);
   
   /* 2. Set Display Offset (D3h, 00h). Uses DMA, so we wait if busy */
-  while(SSD1306_SetDisplayOffset(&SSD1306, 0) == SSD1306_BUSY);
+  while(SSD1306_Set_DisplayOffset(&SSD1306, 0) == SSD1306_BUSY);
   
   /* 3. Set Display Start Line (40h). Uses DMA, so we wait if busy */
-  while(SSD1306_SetDisplayStartLine(&SSD1306, 0) == SSD1306_BUSY);
+  while(SSD1306_Set_DisplayStartLine(&SSD1306, 0) == SSD1306_BUSY);
   
   /* 4. Set Segment re-map (A0h) - Normal mapping */
-  SSD1306_FlipHorizontalMode(&SSD1306, SSD1306_CMD_SET_SEG_REMAP_NORMAL);
+  SSD1306_Set_HorizontalFlip(&SSD1306, SSD1306_CMD_SET_SEG_REMAP_NORMAL);
   
   /* 5. Set COM Output Scan Direction (C0h) - Normal direction */
-  SSD1306_FlipverticalMode(&SSD1306, SSD1306_CMD_SET_COM_SCAN_NORMAL);
+  SSD1306_Set_VerticalFlip(&SSD1306, SSD1306_CMD_SET_COM_SCAN_NORMAL);
   
   /* 6. Set COM Pins hardware configuration (DAh, 12h) - Alternative, no remap */
-  SSD1306_SetComPinsConfig(&SSD1306, SSD1306_COM_PINS_ALT_NO_REMAP);
+  SSD1306_Set_ComPinsConfig(&SSD1306, SSD1306_COM_PINS_ALT_NO_REMAP);
   
   /* 7. Set Contrast Control (81h, 7Fh) */
-  SSD1306_Setcontrast(&SSD1306, SSD1306_CONTRAST_DEFAULT);
+  SSD1306_Set_Contrast(&SSD1306, SSD1306_CONTRAST_DEFAULT);
   
   /* 8. Disable Entire Display On (A4h) - Resume RAM content */
-  SetResumeRAMContent(&SSD1306);
+  SSD1306_Set_EntireDisplayResume(&SSD1306);
   
   /* 9. Set Normal Display (A6h) */
-  SetNormal(&SSD1306);
+  SSD1306_Set_NormalDisplay(&SSD1306);
   
   /* 10. Set Osc Frequency (D5h, 80h) - Divide ratio 0, Freq 8 */
-  SSD1306_Set_DivideRatio_and_Freq(&SSD1306, 0, 8);
+  SSD1306_Set_DivideRatioAndFreq(&SSD1306, 0, 8);
 
   /* 11. Set Pre-charge Period (D9h, 22h) - Phase 1 = 2, Phase 2 = 2 */
-  SSD1306_Set_start_phase(&SSD1306, 2, 2);
+  SSD1306_Set_PrechargePeriod(&SSD1306, 2, 2);
 
   /* 12. Set VCOMH Deselect Level (DBh, 20h) - ~0.77 x VCC */
   SSD1306_Set_VCOMH(&SSD1306, SSD1306_VCOMH_0_77_VCC);
   
   /* 13. Enable charge pump regulator (8Dh, 14h) */
-  SSD1306_ChargePump(&SSD1306);
+  SSD1306_Set_ChargePump(&SSD1306);
   
   /* 14. Display On (AFh) */
-  SSD1306_SetDisplayON(&SSD1306);
+  SSD1306_Set_DisplayON(&SSD1306);
 
   /* --- Driver Level Setup --- */
-  SetAdressingMode(&SSD1306, SSD1306_ADDR_MODE_HORIZ);
-  SetColumnAddress(&SSD1306, 0, 127);
-  SetPageAdress(&SSD1306, 0, 7);
+  SSD1306_Set_AddressingMode(&SSD1306, SSD1306_ADDR_MODE_HORIZ);
+  SSD1306_Set_ColumnAddress(&SSD1306, 0, 127);
+  SSD1306_Set_PageAddress(&SSD1306, 0, 7);
   
   SSD1306_Font11x18Init(&SSD1306, &Font_7x10);
 
@@ -170,10 +170,10 @@ int main(void)
     if (HAL_GetTick() - last_tick > 100)
     {
       last_tick = HAL_GetTick();
-      if (counter < 64 && SSD1306_SetDisplayStartLine(&SSD1306, counter) == SSD1306_OK)
+      if (counter < 64 && SSD1306_Set_DisplayStartLine(&SSD1306, counter) == SSD1306_OK)
       {
-        SSD1306_SetDisplayStartLine(&SSD1306, counter);
-       // SSD1306_RefreshScreen(&SSD1306);
+        SSD1306_Set_DisplayStartLine(&SSD1306, counter);
+       // SSD1306_Refresh_Screen(&SSD1306);
         counter++;
       }
       else if (counter >= 64)
@@ -236,7 +236,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
   if (htim->Instance == TIM4)
   {
-  // SSD1306_RefreshScreen(&SSD1306);
+  // SSD1306_Refresh_Screen(&SSD1306);
   }
 }
 
