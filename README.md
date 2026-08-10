@@ -8,7 +8,7 @@
 ## 1. Project Overview
 This repository provides a highly optimized, non-blocking, bare-metal C driver for the SSD1306 OLED display controller. It is designed specifically for STM32 microcontrollers utilizing the STM32CubeHAL framework. The objective of this project is to implement a robust, MISRA C compliant, and DMA-driven display interface that seamlessly integrates into super-loop architectures without blocking the main CPU execution.
 
-**Main Features:**
+**Main Features:** 
 - **Non-blocking Architecture:** Utilizes Direct Memory Access (DMA) and hardware state machines for fast frame buffer transfers without CPU stalling.
 - **Hardware Agnostic API:** Easily portable to other STM32 families by simply swapping the hardware I2C configuration parameters.
 - **Text Rendering Engine:** Built-in support for variable width font rendering directly to the local RAM buffer.
