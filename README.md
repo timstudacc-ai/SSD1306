@@ -12,7 +12,7 @@ This repository provides a highly optimized, non-blocking, bare-metal C driver f
 - **Non-blocking Architecture:** Utilizes Direct Memory Access (DMA) and hardware state machines for fast frame buffer transfers without CPU stalling.
 - **Hardware Agnostic API:** Easily portable to other STM32 families by simply swapping the hardware I2C configuration parameters.
 - **Text Rendering Engine:** Built-in support for variable width font rendering directly to the local RAM buffer.
-
+ 
 ## 2. Production Architecture Overview
 
 ```mermaid
